@@ -1,0 +1,58 @@
+//! A small Rattle demo. `max`, `small`, and `find` are total and carry contracts.
+//! `main` only checks the results and writes one line.
+
+#![targets("x86_64-linux")]
+
+use std::io;
+
+ghost { from native.List use get_elem? as item_at };
+
+#[total]
+fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
+
+#[total]
+fn small(items: &[u32], limit: u32) -> Vec<u32>
+    ensures { result ≡ specs.below limit items.now }
+{
+    let mut kept = Vec::new();
+    for &x in items {
+        if x < limit {
+            kept.push(x);
+        }
+    }
+    kept
+}
+
+#[total]
+fn find(items: &[u32], key: u32) -> Option<usize>
+    ensures hit { (i : ℕ) → result ≡ Some i → item_at items.now i ≡ Some key }
+    ensures miss { result ≡ None → (i : ℕ) → item_at items.now i ≢ Some key }
+{
+    let mut i = 0;
+    while i < items.len() {
+        if items[i] == key {
+            return Some(i);
+        }
+        i += 1;
+    }
+    None
+}
+
+#[unconfined]
+fn main() -> u8 {
+    let items: [u32; 5] = [3, 9, 1, 7, 4];
+    let kept = small(&items, 5);
+    let found = find(&items, 7);
+    let best = max(2, 9);
+    if kept.len() == 3 && found == Some(3) && best == 9 {
+        let _ = io::write_all(1, "kept 3 values, found 7 at index 3, max is 9\n".as_bytes());
+        0
+    } else {
+        let _ = io::write_all(1, "demo check failed\n".as_bytes());
+        1
+    }
+}
