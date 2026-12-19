@@ -28,3 +28,18 @@ bazel-bin/demo
 ```
 
 A successful proved build prints nothing about the proofs except any axioms, then the binary prints the line above. `bazel run //:demo.dev` rechecks proofs after an edit. It does not replace a full build.
+
+## Tutorial
+
+Lessons 1–6 are reading. Lessons 7–10 need the compiler.
+
+1. [What Rattle is](../tutorial/01-what-rattle-is.md)
+2. [What a verdict trusts](../tutorial/02-trust.md)
+3. [The language](../tutorial/03-language.md)
+4. [The Rust dialect](../tutorial/04-dialect.md)
+5. [Enough AnTT to read a contract](../tutorial/05-antt.md)
+6. [Contracts, invariants, and the demo](../tutorial/06-contracts.md)
+7. [Bootstrap the compiler](../tutorial/07-bootstrap.md)
+8. [A first dialect program](../tutorial/08-dialect-program.md)
+9. [The first proved program](../tutorial/09-first-proved.md)
+10. [A claim about IO](../tutorial/10-io-claim.md)
